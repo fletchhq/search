@@ -5,6 +5,7 @@ go 1.27
 require (
 	github.com/fletchhq/fletch/nock v0.2.1-0.20261205130124-ef193bd5a716
 	github.com/fletchhq/fletch/nock/sqlite v0.2.1-0.20261205130124-ef193bd5a716
+	github.com/fletchhq/fletch/quiver v0.2.1-0.20261205130124-ef193bd5a716
 )
 
 require (

@@ -94,7 +94,6 @@ func (sqliteDialect) search(t table, q search.Query) (searchPlan, error) {
 	ranked := len(words) > 0
 
 	from := ` FROM ` + docs + ` AS d`
-	var fromArgs []any
 	where := []string{}
 	var whereArgs []any
 	if ranked {
@@ -119,7 +118,7 @@ func (sqliteDialect) search(t table, q search.Query) (searchPlan, error) {
 	plan := searchPlan{headlineField: search.HighlightTextKey}
 	plan.count = stmt{
 		sql:  `SELECT count(*)` + from + whereSQL,
-		args: append(slices.Clone(fromArgs), whereArgs...),
+		args: whereArgs,
 	}
 
 	sel := `SELECT d.id, d.text, d.fields, d.metadata, `
@@ -157,7 +156,7 @@ func (sqliteDialect) search(t table, q search.Query) (searchPlan, error) {
 	order = append(order, `d.id ASC`)
 
 	rowsSQL := sel + from + whereSQL + ` ORDER BY ` + strings.Join(order, `, `) + ` LIMIT ? OFFSET ?`
-	args := slices.Concat(selArgs, fromArgs, whereArgs, orderArgs, []any{q.PerPage, q.Offset()})
+	args := slices.Concat(selArgs, whereArgs, orderArgs, []any{q.PerPage, q.Offset()})
 	plan.rows = stmt{sql: rowsSQL, args: args}
 
 	for _, field := range q.Facets {
@@ -171,7 +170,7 @@ func (sqliteDialect) search(t table, q search.Query) (searchPlan, error) {
 		fsql += `j.type NOT IN ('null', 'object', 'array') GROUP BY v ORDER BY c DESC, v ASC`
 		plan.facets = append(plan.facets, facetStmt{
 			field: field,
-			stmt:  stmt{sql: fsql, args: slices.Concat(fromArgs, []any{sqlitePath(field)}, whereArgs)},
+			stmt:  stmt{sql: fsql, args: slices.Concat([]any{sqlitePath(field)}, whereArgs)},
 		})
 	}
 	return plan, nil

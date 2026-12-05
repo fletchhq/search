@@ -32,37 +32,46 @@ func Corpus() []search.Document {
 	}
 }
 
+type caseT struct {
+	*testing.T
+	ix search.Index
+}
+
 // RunEngineContract runs the engine contract against engines from factory.
 func RunEngineContract(t *testing.T, factory Factory) {
 	t.Helper()
-	run := func(name string, fn func(t *testing.T, ix search.Index)) {
+	run := func(name string, fn func(c *caseT)) {
 		t.Run(name, func(t *testing.T) {
 			e := factory(t)
 			ix := e.Index("docs")
 			if err := ix.Upsert(t.Context(), Corpus()...); err != nil {
 				t.Fatalf("seed upsert: %v", err)
 			}
-			fn(t, ix)
+			fn(&caseT{T: t, ix: ix})
 		})
 	}
 	ctx := context.Background()
 
-	run("MatchAllOrderedByID", func(t *testing.T, ix search.Index) {
+	run("MatchAllOrderedByID", func(c *caseT) {
+		t, ix := c.T, c.ix
 		res := mustSearch(t, ix, search.Query{})
 		wantIDs(t, res, "1", "2", "3", "4", "5")
 		if res.Total != 5 || res.Page != 1 || res.PerPage != search.DefaultPerPage || res.TotalPages != 1 {
 			t.Errorf("paging = total %d page %d perPage %d pages %d", res.Total, res.Page, res.PerPage, res.TotalPages)
 		}
 	})
-	run("WordsMustAllMatch", func(t *testing.T, ix search.Index) {
+	run("WordsMustAllMatch", func(c *caseT) {
+		t, ix := c.T, c.ix
 		wantIDs(t, mustSearch(t, ix, search.Query{Text: "full text"}), "2", "3")
 		wantIDs(t, mustSearch(t, ix, search.Query{Text: "full gardening"}))
 		wantIDs(t, mustSearch(t, ix, search.Query{Text: "GOROUTINES"}), "1")
 	})
-	run("SearchesStringFields", func(t *testing.T, ix search.Index) {
+	run("SearchesStringFields", func(c *caseT) {
+		t, ix := c.T, c.ix
 		wantIDs(t, mustSearch(t, ix, search.Query{Text: "garden"}), "4")
 	})
-	run("ScoresDescend", func(t *testing.T, ix search.Index) {
+	run("ScoresDescend", func(c *caseT) {
+		t, ix := c.T, c.ix
 		res := mustSearch(t, ix, search.Query{Text: "go"})
 		ids := []string{}
 		for _, h := range res.Hits {
@@ -78,14 +87,16 @@ func RunEngineContract(t *testing.T, factory Factory) {
 			}
 		}
 	})
-	run("HostileQueryText", func(t *testing.T, ix search.Index) {
+	run("HostileQueryText", func(c *caseT) {
+		t, ix := c.T, c.ix
 		for _, text := range []string{`go" OR (`, `"`, `*`, `a:b NEAR(`, `'; DROP TABLE x; --`, `-go`, `!!!`} {
 			if _, err := ix.Search(ctx, search.Query{Text: text}); err != nil {
 				t.Errorf("Search(%q): %v", text, err)
 			}
 		}
 	})
-	run("RoundTripsDocument", func(t *testing.T, ix search.Index) {
+	run("RoundTripsDocument", func(c *caseT) {
+		t, ix := c.T, c.ix
 		res := mustSearch(t, ix, search.Query{Text: "goroutines"})
 		if len(res.Hits) != 1 {
 			t.Fatalf("hits = %d, want 1", len(res.Hits))
@@ -105,7 +116,8 @@ func RunEngineContract(t *testing.T, factory Factory) {
 			t.Errorf("metadata = %v", d.Metadata)
 		}
 	})
-	run("UpsertReplaces", func(t *testing.T, ix search.Index) {
+	run("UpsertReplaces", func(c *caseT) {
+		t, ix := c.T, c.ix
 		err := ix.Upsert(ctx, search.Document{ID: "4", Text: "Rust ownership", Fields: map[string]any{"category": "books"}})
 		if err != nil {
 			t.Fatal(err)
@@ -117,7 +129,8 @@ func RunEngineContract(t *testing.T, factory Factory) {
 		}
 		wantIDs(t, mustSearch(t, ix, search.Query{Filters: map[string]any{"category": "articles"}}), "3")
 	})
-	run("Delete", func(t *testing.T, ix search.Index) {
+	run("Delete", func(c *caseT) {
+		t, ix := c.T, c.ix
 		if err := ix.Delete(ctx, "2", "3", "missing"); err != nil {
 			t.Fatal(err)
 		}
@@ -129,7 +142,8 @@ func RunEngineContract(t *testing.T, factory Factory) {
 			t.Errorf("Delete with no ids: %v", err)
 		}
 	})
-	run("Flush", func(t *testing.T, ix search.Index) {
+	run("Flush", func(c *caseT) {
+		t, ix := c.T, c.ix
 		if err := ix.Flush(ctx); err != nil {
 			t.Fatal(err)
 		}
@@ -141,25 +155,30 @@ func RunEngineContract(t *testing.T, factory Factory) {
 		}
 		wantIDs(t, mustSearch(t, ix, search.Query{}), "1")
 	})
-	run("FilterScalar", func(t *testing.T, ix search.Index) {
+	run("FilterScalar", func(c *caseT) {
+		t, ix := c.T, c.ix
 		wantIDs(t, mustSearch(t, ix, search.Query{Filters: map[string]any{"category": "articles"}}), "3", "4")
 		wantIDs(t, mustSearch(t, ix, search.Query{Filters: map[string]any{"price": 20}}), "2")
 		wantIDs(t, mustSearch(t, ix, search.Query{Filters: map[string]any{"category": "nope"}}))
 		wantIDs(t, mustSearch(t, ix, search.Query{Filters: map[string]any{"missing": "x"}}))
 	})
-	run("FilterInList", func(t *testing.T, ix search.Index) {
+	run("FilterInList", func(c *caseT) {
+		t, ix := c.T, c.ix
 		wantIDs(t, mustSearch(t, ix, search.Query{Filters: map[string]any{"price": []int{5, 50}}}), "4", "5")
 		wantIDs(t, mustSearch(t, ix, search.Query{Filters: map[string]any{"category": []string{"articles", "books"}}}), "1", "2", "3", "4", "5")
 	})
-	run("FilterArrayField", func(t *testing.T, ix search.Index) {
+	run("FilterArrayField", func(c *caseT) {
+		t, ix := c.T, c.ix
 		wantIDs(t, mustSearch(t, ix, search.Query{Filters: map[string]any{"tags": "go"}}), "1", "5")
 		wantIDs(t, mustSearch(t, ix, search.Query{Filters: map[string]any{"tags": []string{"postgres", "garden"}}}), "3", "4")
 	})
-	run("FiltersAreAnded", func(t *testing.T, ix search.Index) {
+	run("FiltersAreAnded", func(c *caseT) {
+		t, ix := c.T, c.ix
 		q := search.Query{Text: "search", Filters: map[string]any{"category": "books", "tags": "sql"}}
 		wantIDs(t, mustSearch(t, ix, q), "2")
 	})
-	run("Facets", func(t *testing.T, ix search.Index) {
+	run("Facets", func(c *caseT) {
+		t, ix := c.T, c.ix
 		res := mustSearch(t, ix, search.Query{Facets: []string{"category", "tags"}, PerPage: 1})
 		wantFacet(t, res, "category", "books:3", "articles:2")
 		wantFacet(t, res, "tags", "go:2", "search:2", "sql:2", "concurrency:1", "garden:1", "postgres:1")
@@ -168,7 +187,8 @@ func RunEngineContract(t *testing.T, factory Factory) {
 		res = mustSearch(t, ix, search.Query{Facets: []string{"price"}, Filters: map[string]any{"category": "articles"}})
 		wantFacet(t, res, "price", "10:1", "5:1")
 	})
-	run("Highlights", func(t *testing.T, ix search.Index) {
+	run("Highlights", func(c *caseT) {
+		t, ix := c.T, c.ix
 		res := mustSearch(t, ix, search.Query{Text: "sqlite", HighlightFields: []string{"text"}})
 		wantIDs(t, res, "2")
 		if got := res.Hits[0].Highlights["text"]; !strings.Contains(got, "<em>SQLite</em>") {
@@ -183,7 +203,8 @@ func RunEngineContract(t *testing.T, factory Factory) {
 			t.Errorf("unrequested highlights: %v", res.Hits[0].Highlights)
 		}
 	})
-	run("Pagination", func(t *testing.T, ix search.Index) {
+	run("Pagination", func(c *caseT) {
+		t, ix := c.T, c.ix
 		res := mustSearch(t, ix, search.Query{PerPage: 2, Page: 1})
 		wantIDs(t, res, "1", "2")
 		if res.Total != 5 || res.TotalPages != 3 || res.Page != 1 || res.PerPage != 2 {
@@ -196,13 +217,15 @@ func RunEngineContract(t *testing.T, factory Factory) {
 			t.Errorf("total beyond last page = %d, want 5", res.Total)
 		}
 	})
-	run("SortByField", func(t *testing.T, ix search.Index) {
+	run("SortByField", func(c *caseT) {
+		t, ix := c.T, c.ix
 		wantIDs(t, mustSearch(t, ix, search.Query{Sort: []search.SortKey{{Field: "price"}}}), "4", "3", "2", "1", "5")
 		wantIDs(t, mustSearch(t, ix, search.Query{Sort: []search.SortKey{{Field: "price", Desc: true}}}), "5", "1", "2", "3", "4")
 		q := search.Query{Sort: []search.SortKey{{Field: "category"}, {Field: "price", Desc: true}}}
 		wantIDs(t, mustSearch(t, ix, q), "3", "4", "5", "1", "2")
 	})
-	run("RejectsInvalidInput", func(t *testing.T, ix search.Index) {
+	run("RejectsInvalidInput", func(c *caseT) {
+		t, ix := c.T, c.ix
 		if err := ix.Upsert(ctx, search.Document{}); !errors.Is(err, search.ErrEmptyID) {
 			t.Errorf("empty ID err = %v", err)
 		}
@@ -220,7 +243,8 @@ func RunEngineContract(t *testing.T, factory Factory) {
 			}
 		}
 	})
-	run("OddIDs", func(t *testing.T, ix search.Index) {
+	run("OddIDs", func(c *caseT) {
+		t, ix := c.T, c.ix
 		ids := []string{"a/b", `q"uote`, "sp ace", "ü-1", "x'; --"}
 		var docs []search.Document
 		for _, id := range ids {

@@ -24,6 +24,7 @@ func newSQLite(t *testing.T, opts ...searchnock.Option) (*searchnock.Engine, *ns
 
 func TestSQLiteEngineContract(t *testing.T) {
 	searchtest.RunEngineContract(t, func(t *testing.T) search.Engine {
+		t.Helper()
 		e, _ := newSQLite(t)
 		t.Cleanup(func() { _ = e.Close() })
 		return e

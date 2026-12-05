@@ -175,7 +175,7 @@ func (d postgresDialect) search(t table, q search.Query) (searchPlan, error) {
 		plan.facets = append(plan.facets, facetStmt{
 			field: field,
 			stmt: stmt{
-				sql:  `SELECT e.v #>> '{}' AS v, count(*) AS c` + from + join + where + ` GROUP BY 1 ORDER BY c DESC, v COLLATE "C" ASC`,
+				sql:  `SELECT e.v #>> '{}' AS val, count(*) AS c` + from + join + where + ` GROUP BY 1 ORDER BY c DESC, (e.v #>> '{}') COLLATE "C" ASC`,
 				args: a.list,
 			},
 		})

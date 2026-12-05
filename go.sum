@@ -4,6 +4,8 @@ github.com/fletchhq/fletch/nock v0.2.1-0.20261205130124-ef193bd5a716 h1:SKmEdveG
 github.com/fletchhq/fletch/nock v0.2.1-0.20261205130124-ef193bd5a716/go.mod h1:FsDOnEvqNH88TcwZL2qAwWf5RHQRmfZEwFyY0vbawpc=
 github.com/fletchhq/fletch/nock/sqlite v0.2.1-0.20261205130124-ef193bd5a716 h1:bIBAMc2nyThyf70SXCe8e7SwP23+3wB0/Wzd7CItcME=
 github.com/fletchhq/fletch/nock/sqlite v0.2.1-0.20261205130124-ef193bd5a716/go.mod h1:8AtGQBDh6Ch1VN7LFts/sObepV53eqfI/L5of9mB+0Y=
+github.com/fletchhq/fletch/quiver v0.2.1-0.20261205130124-ef193bd5a716 h1:Q92yEcCpETIsyhwl9+088AbkVegF6qG5BQnBwE/oMxI=
+github.com/fletchhq/fletch/quiver v0.2.1-0.20261205130124-ef193bd5a716/go.mod h1:7ePADCuzwFec+jsgDS2Fz5xlJupbjs6IieOEp5vIfaU=
 github.com/google/pprof v0.0.0-20261016150608-1facf8f91b50 h1:PlNWJRxu5APSV0pWqfIsZ0qt9OOGHSWfZQ4zvx+WgWs=
 github.com/google/pprof v0.0.0-20261016150608-1facf8f91b50/go.mod h1:yUo1AMMpsPIDFGuwDK8nLcf8+vvAd5l2O6JDZ6hpwrM=
 github.com/google/uuid v1.6.0 h1:NIvaJDMOsjHA8n1jAhLSgzrAzy1Hgr+hNrb57e+94F0=
