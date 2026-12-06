@@ -8,9 +8,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/fletchhq/search"
-	"github.com/fletchhq/search/meilisearch"
-	"github.com/fletchhq/search/searchtest"
+	"fletch.page/search"
+	"fletch.page/search/meilisearch"
+	"fletch.page/search/searchtest"
 )
 
 const apiKey = "master-key"

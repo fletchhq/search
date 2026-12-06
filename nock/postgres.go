@@ -6,7 +6,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/fletchhq/search"
+	"fletch.page/search"
 )
 
 // postgresDialect keeps documents in one table with a weighted tsvector

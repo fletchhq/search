@@ -29,7 +29,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/fletchhq/search"
+	"fletch.page/search"
 )
 
 // Engine implements search.Engine on Meilisearch.

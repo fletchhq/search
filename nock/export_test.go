@@ -1,6 +1,6 @@
 package nock
 
-import "github.com/fletchhq/search"
+import "fletch.page/search"
 
 // Plan is a rendered statement for tests.
 type Plan struct {

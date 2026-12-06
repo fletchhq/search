@@ -4,7 +4,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/fletchhq/search"
+	"fletch.page/search"
 )
 
 // sqliteDialect keeps documents in a table and their words in an FTS5 table

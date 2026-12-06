@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/fletchhq/search"
+	"fletch.page/search"
 )
 
 type table struct{ base string }

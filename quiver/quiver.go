@@ -1,5 +1,5 @@
 // Package quiver indexes search documents in the background through a
-// github.com/fletchhq/fletch/quiver queue. AsyncIndexer enqueues chunked
+// fletch.page/quiver queue. AsyncIndexer enqueues chunked
 // batch jobs, optionally inside the caller's database transaction;
 // RegisterWorkers makes a queue run them against a search.Engine.
 package quiver
@@ -11,9 +11,9 @@ import (
 	"slices"
 	"time"
 
-	fq "github.com/fletchhq/fletch/quiver"
+	fq "fletch.page/quiver"
 
-	"github.com/fletchhq/search"
+	"fletch.page/search"
 )
 
 // Job kinds.

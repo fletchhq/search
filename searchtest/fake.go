@@ -11,7 +11,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/fletchhq/search"
+	"fletch.page/search"
 )
 
 // FakeEngine is an in-memory search.Engine. It matches whole words

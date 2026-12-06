@@ -9,8 +9,8 @@ import (
 )
 
 const (
-	self       = "github.com/fletchhq/search"
-	fletchRoot = "github.com/fletchhq/fletch"
+	self       = "fletch.page/search"
+	fletchRoot = "fletch.page"
 )
 
 func goOut(t *testing.T, args ...string) string {
@@ -73,7 +73,7 @@ func TestMeilisearchIsStdlibOnly(t *testing.T) {
 func TestSubpackageBoundaries(t *testing.T) {
 	forbidden := map[string][]string{
 		self + "/nock":        {self + "/meilisearch", self + "/quiver", fletchRoot + "/quiver"},
-		self + "/meilisearch": {self + "/nock", self + "/quiver", fletchRoot},
+		self + "/meilisearch": {self + "/nock", self + "/quiver", fletchRoot + "/nock", fletchRoot + "/quiver"},
 		self + "/quiver":      {self + "/nock", self + "/meilisearch", fletchRoot + "/nock"},
 	}
 	for pkg, banned := range forbidden {

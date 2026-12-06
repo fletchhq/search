@@ -3,8 +3,8 @@ package searchtest_test
 import (
 	"testing"
 
-	"github.com/fletchhq/search"
-	"github.com/fletchhq/search/searchtest"
+	"fletch.page/search"
+	"fletch.page/search/searchtest"
 )
 
 func TestFakeEngineContract(t *testing.T) {

@@ -6,8 +6,8 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/fletchhq/search"
-	"github.com/fletchhq/search/searchtest"
+	"fletch.page/search"
+	"fletch.page/search/searchtest"
 )
 
 func TestQueryNormalize(t *testing.T) {

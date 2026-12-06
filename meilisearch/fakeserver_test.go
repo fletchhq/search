@@ -11,8 +11,8 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/fletchhq/search"
-	"github.com/fletchhq/search/searchtest"
+	"fletch.page/search"
+	"fletch.page/search/searchtest"
 )
 
 // fakeMeili speaks the subset of the Meilisearch HTTP API the engine uses,

@@ -8,11 +8,11 @@ import (
 	"slices"
 	"testing"
 
-	fq "github.com/fletchhq/fletch/quiver"
+	fq "fletch.page/quiver"
 
-	"github.com/fletchhq/search"
-	sq "github.com/fletchhq/search/quiver"
-	"github.com/fletchhq/search/searchtest"
+	"fletch.page/search"
+	sq "fletch.page/search/quiver"
+	"fletch.page/search/searchtest"
 )
 
 type post struct {

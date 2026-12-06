@@ -1,5 +1,5 @@
 // Package nock is a search.Engine on a SQL database reached through
-// github.com/fletchhq/fletch/nock. It supports SQLite (FTS5 with bm25
+// fletch.page/nock. It supports SQLite (FTS5 with bm25
 // ranking and snippet highlights) and Postgres (tsvector with a GIN index,
 // websearch_to_tsquery, ts_rank and ts_headline). Filters and facets read
 // the JSON of Document.Fields (json_each on SQLite, jsonb on Postgres).
@@ -18,9 +18,9 @@ import (
 	"sync"
 	"time"
 
-	fnock "github.com/fletchhq/fletch/nock"
+	fnock "fletch.page/nock"
 
-	"github.com/fletchhq/search"
+	"fletch.page/search"
 )
 
 // Engine implements search.Engine on a nock database. It does not own the

@@ -1,18 +1,18 @@
 # Search
 
-`github.com/fletchhq/search` provides full-text search for Go and Fletch applications with a Laravel Scout-style workflow. The root package is stdlib-only and compiles with `CGO_ENABLED=0`. Concrete backends, async job workers, and test helpers live in subpackages so applications import only what they run.
+`fletch.page/search` provides full-text search for Go and Fletch applications with a Laravel Scout-style workflow. The root package is stdlib-only and compiles with `CGO_ENABLED=0`. Concrete backends, async job workers, and test helpers live in subpackages so applications import only what they run.
 
-When `github.com/fletchhq/search` is in a Fletch app's `go.mod`, `fletch ax sync` and `fletch docs` discover this guide and `skills/search/SKILL.md` automatically.
+When `fletch.page/search` is in a Fletch app's `go.mod`, `fletch ax sync` and `fletch docs` discover this guide and `skills/search/SKILL.md` automatically.
 
 ## Packages
 
 | Package | Dependencies | Role |
 | --- | --- | --- |
-| `github.com/fletchhq/search` | Go stdlib | `Document`, `Searchable`, `Query`, `Result`, `Engine`, `Index`, `Manager`, `Search[T]`, highlighting, validation. |
-| `github.com/fletchhq/search/nock` | `fletch/nock` | SQLite FTS5 and Postgres `tsvector`/GIN engine. |
-| `github.com/fletchhq/search/meilisearch` | Go stdlib (`net/http`) | Meilisearch HTTP engine without a third-party SDK. |
-| `github.com/fletchhq/search/quiver` | `fletch/quiver` | Background batch-indexing jobs and transactional enqueue helpers. |
-| `github.com/fletchhq/search/searchtest` | Go stdlib | In-memory `FakeEngine`, fixture corpus, and engine contract test suite. |
+| `fletch.page/search` | Go stdlib | `Document`, `Searchable`, `Query`, `Result`, `Engine`, `Index`, `Manager`, `Search[T]`, highlighting, validation. |
+| `fletch.page/search/nock` | `fletch/nock` | SQLite FTS5 and Postgres `tsvector`/GIN engine. |
+| `fletch.page/search/meilisearch` | Go stdlib (`net/http`) | Meilisearch HTTP engine without a third-party SDK. |
+| `fletch.page/search/quiver` | `fletch/quiver` | Background batch-indexing jobs and transactional enqueue helpers. |
+| `fletch.page/search/searchtest` | Go stdlib | In-memory `FakeEngine`, fixture corpus, and engine contract test suite. |
 
 ## Documents and `Searchable`
 
@@ -164,10 +164,10 @@ type FacetCount struct {
 
 ## Database engine (`search/nock`)
 
-`github.com/fletchhq/search/nock` runs full-text search inside your existing SQLite or Postgres database via `fletch/nock`, with no external search daemon.
+`fletch.page/search/nock` runs full-text search inside your existing SQLite or Postgres database via `fletch/nock`, with no external search daemon.
 
 ```go
-import searchnock "github.com/fletchhq/search/nock"
+import searchnock "fletch.page/search/nock"
 
 engine, err := searchnock.New(
 	db,
@@ -194,10 +194,10 @@ defer engine.Close()
 
 ## Meilisearch engine (`search/meilisearch`)
 
-`github.com/fletchhq/search/meilisearch` talks to Meilisearch directly over stdlib `net/http` with zero third-party SDK dependencies.
+`fletch.page/search/meilisearch` talks to Meilisearch directly over stdlib `net/http` with zero third-party SDK dependencies.
 
 ```go
-import "github.com/fletchhq/search/meilisearch"
+import "fletch.page/search/meilisearch"
 
 engine, err := meilisearch.New(
 	"http://127.0.0.1:7700",
@@ -234,7 +234,7 @@ if err := engine.EnsureIndex(ctx, "products"); err != nil {
 
 ## Async indexing (`search/quiver`)
 
-`github.com/fletchhq/search/quiver` decouples search writes from HTTP requests and ties index updates to database transactions using Quiver jobs.
+`fletch.page/search/quiver` decouples search writes from HTTP requests and ties index updates to database transactions using Quiver jobs.
 
 ### Job types and defaults
 
@@ -248,7 +248,7 @@ if err := engine.EnsureIndex(ctx, "products"); err != nil {
 Call `RegisterWorkers` when configuring your Quiver worker process:
 
 ```go
-import searchquiver "github.com/fletchhq/search/quiver"
+import searchquiver "fletch.page/search/quiver"
 
 searchquiver.RegisterWorkers(queue, engine)
 ```
@@ -274,7 +274,7 @@ Prefer the `...Tx` methods whenever a database write mutates searchable state. I
 
 ## Testing (`search/searchtest`)
 
-`github.com/fletchhq/search/searchtest` is stdlib-only and provides:
+`fletch.page/search/searchtest` is stdlib-only and provides:
 
 - `searchtest.NewFakeEngine() *FakeEngine`: an in-memory `search.Engine` implementing search, filters, facets, sorting, pagination, and highlighting for fast unit tests.
 - `searchtest.RunEngineContract(t, factory)`: a shared test suite that verifies any `search.Engine` implementation against the package contract. Run it against custom engines or backend wrappers.

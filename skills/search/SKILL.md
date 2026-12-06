@@ -1,6 +1,6 @@
 ---
 name: search
-description: "Read when adding, configuring, querying, indexing, or testing full-text search with github.com/fletchhq/search in a Go or Fletch application."
+description: "Read when adding, configuring, querying, indexing, or testing full-text search with fletch.page/search in a Go or Fletch application."
 ---
 
 # Search
@@ -9,11 +9,11 @@ Full reference: `docs/search.md`.
 
 ## Package selection
 
-- Import `github.com/fletchhq/search` in domain and handler code. It is stdlib-only and keeps `CGO_ENABLED=0`.
-- Use `github.com/fletchhq/search/nock` for SQLite FTS5 or Postgres `tsvector`/GIN search backed by `fletch/nock`.
-- Use `github.com/fletchhq/search/meilisearch` for a Meilisearch server (stdlib `net/http`, no external SDK).
-- Use `github.com/fletchhq/search/quiver` to move indexing off the request path and commit index jobs atomically with DB writes.
-- Use `github.com/fletchhq/search/searchtest` in tests (`NewFakeEngine`, `RunEngineContract`).
+- Import `fletch.page/search` in domain and handler code. It is stdlib-only and keeps `CGO_ENABLED=0`.
+- Use `fletch.page/search/nock` for SQLite FTS5 or Postgres `tsvector`/GIN search backed by `fletch/nock`.
+- Use `fletch.page/search/meilisearch` for a Meilisearch server (stdlib `net/http`, no external SDK).
+- Use `fletch.page/search/quiver` to move indexing off the request path and commit index jobs atomically with DB writes.
+- Use `fletch.page/search/searchtest` in tests (`NewFakeEngine`, `RunEngineContract`).
 
 ## Modeling documents
 

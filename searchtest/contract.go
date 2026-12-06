@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/fletchhq/search"
+	"fletch.page/search"
 )
 
 // Factory returns a fresh, empty engine for one subtest and arranges its

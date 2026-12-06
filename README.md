@@ -5,20 +5,20 @@ Full-text search for Go and Fletch, built in the spirit of Laravel Scout. The ro
 ## Install
 
 ```sh
-go get github.com/fletchhq/search
+go get fletch.page/search
 ```
 
-In a Fletch app, adding `github.com/fletchhq/search` to `go.mod` lets `fletch ax sync` and `fletch docs` discover `docs/search.md` and `skills/search/SKILL.md` automatically.
+In a Fletch app, adding `fletch.page/search` to `go.mod` lets `fletch ax sync` and `fletch docs` discover `docs/search.md` and `skills/search/SKILL.md` automatically.
 
 ## Packages
 
 | Package | Purpose |
 | --- | --- |
-| `github.com/fletchhq/search` | Core types (`Document`, `Query`, `Result`, `Manager`, `Searchable`), generic typed search, highlighting, and validation helpers. Stdlib-only. |
-| `github.com/fletchhq/search/nock` | Database-backed engine over `fletch/nock`: SQLite FTS5 (`bm25()`, `snippet()`, `json_each`) and Postgres (`tsvector`, GIN, `ts_rank`, `ts_headline`, JSONB). |
-| `github.com/fletchhq/search/meilisearch` | Meilisearch HTTP client built on stdlib `net/http` with no third-party SDK. |
-| `github.com/fletchhq/search/quiver` | Async batch-indexing Quiver jobs and transactional `...Tx` hooks. |
-| `github.com/fletchhq/search/searchtest` | Stdlib-only in-memory `FakeEngine` and `RunEngineContract` suite. |
+| `fletch.page/search` | Core types (`Document`, `Query`, `Result`, `Manager`, `Searchable`), generic typed search, highlighting, and validation helpers. Stdlib-only. |
+| `fletch.page/search/nock` | Database-backed engine over `fletch/nock`: SQLite FTS5 (`bm25()`, `snippet()`, `json_each`) and Postgres (`tsvector`, GIN, `ts_rank`, `ts_headline`, JSONB). |
+| `fletch.page/search/meilisearch` | Meilisearch HTTP client built on stdlib `net/http` with no third-party SDK. |
+| `fletch.page/search/quiver` | Async batch-indexing Quiver jobs and transactional `...Tx` hooks. |
+| `fletch.page/search/searchtest` | Stdlib-only in-memory `FakeEngine` and `RunEngineContract` suite. |
 
 ## Quick start
 

@@ -6,10 +6,10 @@ import (
 	"strings"
 	"testing"
 
-	fnock "github.com/fletchhq/fletch/nock"
+	fnock "fletch.page/nock"
 
-	"github.com/fletchhq/search"
-	searchnock "github.com/fletchhq/search/nock"
+	"fletch.page/search"
+	searchnock "fletch.page/search/nock"
 )
 
 func pgEngine(t *testing.T) *searchnock.Engine {

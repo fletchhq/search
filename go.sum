@@ -1,11 +1,11 @@
+fletch.page/nock v0.5.0 h1:m9dloKkBLJeeHJm05wHS4lQkJUFF8LU9ElartEYEbjY=
+fletch.page/nock v0.5.0/go.mod h1:S3aZZ6jNXtmOnh4SeJvtu8n+nJtt/pH/RWFeipV6N8I=
+fletch.page/nock/sqlite v0.5.0 h1:eEZXVwzKGURbI9x+k4hBHu2nqZKdEygLZzKmKvrlX7U=
+fletch.page/nock/sqlite v0.5.0/go.mod h1:BapkQUUCO/hNyQx/OoHKQvMnzNWiDr/KH5esA1FZFSc=
+fletch.page/quiver v0.5.0 h1:AfmateEddaPadeqYGG6dHE6i64c+ZRgKCEwfWaX8lig=
+fletch.page/quiver v0.5.0/go.mod h1:zxO9N1PUOjNI2wE8ioTZGV4oodke0jUop+Kv39/PEYM=
 github.com/dustin/go-humanize v1.1.0 h1:dbKTrvD0klcbBV/h4AWJdMuZogJACoMlvWIWZ5b2xWg=
 github.com/dustin/go-humanize v1.1.0/go.mod h1:hc1CvRkJMsgxqjmjMQF3QNRAZBwY8AXBAzKYoSX9sFI=
-github.com/fletchhq/fletch/nock v0.3.0 h1:LDmY8LHVXpjW805zsqPglnimLOgKAZGr1AJ/l+rExEc=
-github.com/fletchhq/fletch/nock v0.3.0/go.mod h1:FsDOnEvqNH88TcwZL2qAwWf5RHQRmfZEwFyY0vbawpc=
-github.com/fletchhq/fletch/nock/sqlite v0.3.0 h1:A/V4n6G0IJzbHhx4KDBUBc0Z3j2fM+1ri4O9WFTw1Ds=
-github.com/fletchhq/fletch/nock/sqlite v0.3.0/go.mod h1:tKKWNLl7IZhUGDxmCv3sS+IgV86dzsngYtyS9qVjmPE=
-github.com/fletchhq/fletch/quiver v0.3.0 h1:bmru6g8nqo23AsdQXK8pDS85dgLKGIvPM6A8m/nK3X4=
-github.com/fletchhq/fletch/quiver v0.3.0/go.mod h1:7ePADCuzwFec+jsgDS2Fz5xlJupbjs6IieOEp5vIfaU=
 github.com/google/pprof v0.0.0-20261016150608-1facf8f91b50 h1:PlNWJRxu5APSV0pWqfIsZ0qt9OOGHSWfZQ4zvx+WgWs=
 github.com/google/pprof v0.0.0-20261016150608-1facf8f91b50/go.mod h1:yUo1AMMpsPIDFGuwDK8nLcf8+vvAd5l2O6JDZ6hpwrM=
 github.com/google/uuid v1.6.0 h1:NIvaJDMOsjHA8n1jAhLSgzrAzy1Hgr+hNrb57e+94F0=

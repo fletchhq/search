@@ -4,12 +4,12 @@ import (
 	"strings"
 	"testing"
 
-	fnock "github.com/fletchhq/fletch/nock"
-	nsqlite "github.com/fletchhq/fletch/nock/sqlite"
+	fnock "fletch.page/nock"
+	nsqlite "fletch.page/nock/sqlite"
 
-	"github.com/fletchhq/search"
-	searchnock "github.com/fletchhq/search/nock"
-	"github.com/fletchhq/search/searchtest"
+	"fletch.page/search"
+	searchnock "fletch.page/search/nock"
+	"fletch.page/search/searchtest"
 )
 
 func newSQLite(t *testing.T, opts ...searchnock.Option) (*searchnock.Engine, *nsqlite.DB) {
